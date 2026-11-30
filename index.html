@@ -1,11 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>FloraDesk - Tableau de bord</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
+
 <body>
-    
+    <header>
+        <div id="logo">
+            <i class="fa-solid fa-leaf"></i>
+            <h1>Flora<span>Desk</span><small>.</small></h1>
+        </div>
+        <div id="navigation">
+            <nav>
+                <a href="#dasbord" class="fa-solid fa-house">Tableau de bord</a>
+                <a href="#inventaire" class="fa-brands fa-pagelines">Inventaire</a>
+                <a href="#meteo" class="fa-solid fa-cloud-sun">Meteo</a>
+            </nav>
+        </div>
+        <div id="calendrier">
+            <i class="fa-solid fa-calendar"></i>
+            <span>lundi 30 novembre 2026</span>
+        </div>
+    </header>
+    <main>
+        <span>Espace de gestion / Tableau de bord</span>
+        <section id="dasbord">
+            <div class="text">
+                <span>. Cultivons l’essentiel</span>
+                <h2>Votre pépinière, en pleine croissance.</h2>
+                <p>Un œil sur vos plantes, l’autre sur la météo. Tout simplement.</p>
+
+            </div>
+            <div id="btnAjout">
+                <button class="fa-solid fa-plus">Ajouter une plante</button>
+            </div>
+            <div class="kpi">
+                <article id="Références-stock">
+                    <span>Références en stock</span>
+                    <i class="fa-solid fa-seedling"></i>
+                    <p><small>7</small>variétés de plantes</p>
+                </article>
+                <article id="Quantité-unités">
+                    <span>Quantité totale d’unités</span>
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <p><small>248</small>plantes à cultiver</p>
+                </article>
+                <article id="totale-inventaire">
+                    <span>Valeur totale de l’inventaire</span>
+                    <i class="fa-solid fa-book-journal-whills"></i>
+                    <p><small>16 075 DH</small>de patrimoine végétal</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="meteo">
+            <div class="meteoHeader">
+                <div class="titre">
+                    <h3><i class="fa-solid fa-cloud-sun"></i> Météo de la pépinière</h3>
+                    <span><small>.</small>En direct</span>
+                </div>
+                <div class="selectVille">
+                    <select aria-label="Choisir une ville">
+                        <option value="rabat" selected>Rabat</option>
+                        <option value="casablanca">Casablanca</option>
+                        <option value="marrakech">Marrakech</option>
+                        <option value="agadir">Agadir</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="meteoInfos">
+                <div class="temperature">
+                    <i class="fa-regular fa-sun"></i>
+                    <strong>18°C</strong>
+                    <span>Ensoleillé</span>
+                </div>
+
+                <div class="precipitations">
+                    <span><i class="fa-solid fa-wind"></i> Vent</span>
+                    <strong>10.1 km/h</strong>
+                </div>
+
+                <div class="vent">
+                    <span><i class="fa-solid fa-cloud-rain"></i> Précipitations</span>
+                    <strong>0 mm</strong>
+                </div>
+
+                <div class="Humidite">
+                    <span><i class="fa-solid fa-droplet"></i> Humidité</span>
+                    <strong>68 %</strong>
+                </div>
+            </div>
+            <div class="meteoConseil">
+                <p>
+                    <i class="fa-solid fa-seedling"></i>
+                    <strong>Le conseil du jour :</strong> De belles conditions pour vos plantes. Pensez à vérifier
+                    l’humidité du sol.
+                </p>
+            </div>
+        </section>
+
+        <section id="Inventaire">
+            <input type="search" id="search" placeholder="rechercher par nom commun ou scientifique...">
+            <select id="filter" aria-label="Toutes les categories">
+                <option value="rabat">...</option>
+            </select>
+            <select id="trie" aria-label="Toutes les categories">
+                <option value="rabat">...</option>
+            </select>
+            <div class="plants-grid">
+                <article class="plant-card">
+                    <div class="image">
+                        <img src="/assets/sidebar.png" alt="image">
+                    </div>
+                    <div class="plant-infos">
+                        <span>Olivier</span>
+                        <small>Oleo europaeo</small>
+                        <hr>
+                        <span>En stock <small>3 unités</small></span>
+                        <span>Prix unitaire <small>400 dh</small></span>
+                    </div>
+                    <div>
+                        <button id="btn-modifier"><i class="fa-solid fa-pen-clip"></i>modifier</button>
+                        <button id="btn-supprimer"><i class="fa-solid fa-trash-can"></i>supprimer</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div id="logo">
+            <i class="fa-solid fa-leaf"></i>
+            <h1>Flora<span>Desk</span><small>.</small></h1>
+        </div>
+        <p>@2026 FloraDesk. Cultivez votre serenite.</p>
+        <span>Bibliotheque de composants</span>
+        <small>Pense pour le vivant</small>
+    </footer>
 </body>
+
 </html>
