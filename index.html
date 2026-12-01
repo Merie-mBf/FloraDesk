@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
@@ -11,15 +11,15 @@
 
 <body>
     <header>
-        <div id="logo">
+        <div class="logo">
             <i class="fa-solid fa-leaf"></i>
-            <h1>Flora<span>Desk</span><small>.</small></h1>
+            <h1>Flora<span>Desk</span></h1>
         </div>
         <div id="navigation">
             <nav>
-                <a href="#dasbord" class="fa-solid fa-house">Tableau de bord</a>
-                <a href="#inventaire" class="fa-brands fa-pagelines">Inventaire</a>
-                <a href="#meteo" class="fa-solid fa-cloud-sun">Meteo</a>
+                <a href="#dasbord"><i class="fa-solid fa-house"></i> Tableau de bord</a>
+                <a href="#inventaire"><i class="fa-brands fa-pagelines"></i> Inventaire</a>
+                <a href="#meteo"><i class="fa-solid fa-cloud-sun"></i> Météo</a>
             </nav>
         </div>
         <div id="calendrier">
@@ -30,30 +30,31 @@
     <main>
         <span>Espace de gestion / Tableau de bord</span>
         <section id="dasbord">
-            <div class="text">
-                <span>. Cultivons l’essentiel</span>
-                <h2>Votre pépinière, en pleine croissance.</h2>
-                <p>Un œil sur vos plantes, l’autre sur la météo. Tout simplement.</p>
-
-            </div>
-            <div id="btnAjout">
-                <button class="fa-solid fa-plus">Ajouter une plante</button>
+            <div class="hero">
+                <div class="text">
+                  <span>● Cultivons l'essentiel</span>
+                    <h2>Votre pépinière, en pleine croissance.</h2>
+                    <p>Un œil sur vos plantes, l'autre sur la météo. Tout simplement.</p>
+                </div>
+                <div id="btnAjout">
+                    <button><i class="fa-solid fa-plus"></i> Ajouter une plante</button>
+                </div>
             </div>
             <div class="kpi">
-                <article id="Références-stock">
+                <article id="references-stock">
                     <span>Références en stock</span>
                     <i class="fa-solid fa-seedling"></i>
-                    <p><small>7</small>variétés de plantes</p>
+                    <p><strong>7</strong>variétés de plantes</p>
                 </article>
-                <article id="Quantité-unités">
-                    <span>Quantité totale d’unités</span>
+                <article id="quantite-unites">
+                    <span>Quantité totale d'unités</span>
                     <i class="fa-solid fa-boxes-stacked"></i>
-                    <p><small>248</small>plantes à cultiver</p>
+                    <p><strong>248</strong>plantes à cultiver</p>
                 </article>
                 <article id="totale-inventaire">
-                    <span>Valeur totale de l’inventaire</span>
+                    <span>Valeur totale de l'inventaire</span>
                     <i class="fa-solid fa-book-journal-whills"></i>
-                    <p><small>16 075 DH</small>de patrimoine végétal</p>
+                    <p><strong>16 075 DH</strong>de patrimoine végétal</p>
                 </article>
             </div>
         </section>
@@ -62,7 +63,7 @@
             <div class="meteoHeader">
                 <div class="titre">
                     <h3><i class="fa-solid fa-cloud-sun"></i> Météo de la pépinière</h3>
-                    <span><small>.</small>En direct</span>
+                    <span>● En direct</span>
                 </div>
                 <div class="selectVille">
                     <select aria-label="Choisir une ville">
@@ -77,16 +78,18 @@
             <div class="meteoInfos">
                 <div class="temperature">
                     <i class="fa-regular fa-sun"></i>
+                    <div id="tem">
                     <strong>18°C</strong>
                     <span>Ensoleillé</span>
+                    </div>
                 </div>
 
-                <div class="precipitations">
+                <div class="vent">
                     <span><i class="fa-solid fa-wind"></i> Vent</span>
                     <strong>10.1 km/h</strong>
                 </div>
 
-                <div class="vent">
+                <div class="precipitations">
                     <span><i class="fa-solid fa-cloud-rain"></i> Précipitations</span>
                     <strong>0 mm</strong>
                 </div>
@@ -100,47 +103,106 @@
                 <p>
                     <i class="fa-solid fa-seedling"></i>
                     <strong>Le conseil du jour :</strong> De belles conditions pour vos plantes. Pensez à vérifier
-                    l’humidité du sol.
+                    l'humidité du sol.
                 </p>
             </div>
         </section>
 
-        <section id="Inventaire">
+        <section id="inventaire">
             <input type="search" id="search" placeholder="rechercher par nom commun ou scientifique...">
-            <select id="filter" aria-label="Toutes les categories">
-                <option value="rabat">...</option>
+            <select id="filter">
+                <option value="all">Filtrer par catégoccrie</option>
             </select>
-            <select id="trie" aria-label="Toutes les categories">
-                <option value="rabat">...</option>
+            <select id="trie">
+                <option value="ajout">Trier les plantes</option>
             </select>
             <div class="plants-grid">
+                
                 <article class="plant-card">
                     <div class="image">
-                        <img src="/assets/sidebar.png" alt="image">
+                        <img src="/assets/sidebar.png" alt="Olivier">
                     </div>
                     <div class="plant-infos">
                         <span>Olivier</span>
-                        <small>Oleo europaeo</small>
+                        <small>Olea europaea</small>
                         <hr>
                         <span>En stock <small>3 unités</small></span>
                         <span>Prix unitaire <small>400 dh</small></span>
                     </div>
                     <div>
-                        <button id="btn-modifier"><i class="fa-solid fa-pen-clip"></i>modifier</button>
-                        <button id="btn-supprimer"><i class="fa-solid fa-trash-can"></i>supprimer</button>
+                        <button class="btn-modifier"><i class="fa-solid fa-pen-clip"></i>modifier</button>
+                        <button class="btn-supprimer"><i class="fa-solid fa-trash-can"></i>supprimer</button>
                     </div>
                 </article>
+                <article class="plant-card">
+                    <div class="image">
+                        <img src="/assets/sidebar.png" alt="Olivier">
+                    </div>
+                    <div class="plant-infos">
+                        <span>Olivier</span>
+                        <small>Olea europaea</small>
+                        <hr>
+                        <span>En stock <small>3 unités</small></span>
+                        <span>Prix unitaire <small>400 dh</small></span>
+                    </div>
+                    <div>
+                        <button class="btn-modifier"><i class="fa-solid fa-pen-clip"></i>modifier</button>
+                        <button class="btn-supprimer"><i class="fa-solid fa-trash-can"></i>supprimer</button>
+                    </div>
+                </article>
+                <article class="plant-card">
+                    <div class="image">
+                        <img src="/assets/sidebar.png" alt="Olivier">
+                    </div>
+                    <div class="plant-infos">
+                        <span>Olivier</span>
+                        <small>Olea europaea</small>
+                        <hr>
+                        <span>En stock <small>3 unités</small></span>
+                        <span>Prix unitaire <small>400 dh</small></span>
+                    </div>
+                    <div>
+                        <button class="btn-modifier"><i class="fa-solid fa-pen-clip"></i>modifier</button>
+                        <button class="btn-supprimer"><i class="fa-solid fa-trash-can"></i>supprimer</button>
+                    </div>
+                </article>
+                <article class="plant-card">
+                    <div class="image">
+                        <img src="/assets/sidebar.png" alt="Olivier">
+                    </div>
+                    <div class="plant-infos">
+                        <span>Olivier</span>
+                        <small>Olea europaea</small>
+                        <hr>
+                        <span>En stock <small>3 unités</small></span>
+                        <span>Prix unitaire <small>400 dh</small></span>
+                    </div>
+                    <div>
+                        <button class="btn-modifier"><i class="fa-solid fa-pen-clip"></i>modifier</button>
+                        <button class="btn-supprimer"><i class="fa-solid fa-trash-can"></i>supprimer</button>
+                    </div>
+                </article>
+
             </div>
         </section>
+
+        <dialog id="formAjoute">
+        <form>
+
+
+
+            
+        </form>
+        </dialog>
     </main>
     <footer>
-        <div id="logo">
+        <div class="logo">
             <i class="fa-solid fa-leaf"></i>
             <h1>Flora<span>Desk</span><small>.</small></h1>
         </div>
-        <p>@2026 FloraDesk. Cultivez votre serenite.</p>
-        <span>Bibliotheque de composants</span>
-        <small>Pense pour le vivant</small>
+        <p>©2026 FloraDesk. Cultivez votre sérénité.</p>
+        <span>Bibliothèque de composants</span>
+        <small>Pensé pour le vivant</small>
     </footer>
 </body>
 
