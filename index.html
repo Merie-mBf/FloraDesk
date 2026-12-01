@@ -32,12 +32,12 @@
         <section id="dasbord">
             <div class="hero">
                 <div class="text">
-                  <span>● Cultivons l'essentiel</span>
+                    <span>● Cultivons l'essentiel</span>
                     <h2>Votre pépinière, en pleine croissance.</h2>
                     <p>Un œil sur vos plantes, l'autre sur la météo. Tout simplement.</p>
                 </div>
                 <div id="btnAjout">
-                    <button><i class="fa-solid fa-plus"></i> Ajouter une plante</button>
+                    <button type="button" id="btn-ouverte"><i class="fa-solid fa-plus"></i> Ajouter une plante</button>
                 </div>
             </div>
             <div class="kpi">
@@ -79,8 +79,8 @@
                 <div class="temperature">
                     <i class="fa-regular fa-sun"></i>
                     <div id="tem">
-                    <strong>18°C</strong>
-                    <span>Ensoleillé</span>
+                        <strong>18°C</strong>
+                        <span>Ensoleillé</span>
                     </div>
                 </div>
 
@@ -118,79 +118,140 @@
                 <option value="ajout">Trier les plantes</option>
             </select>
             <div class="plants-grid">
-                
                 <article class="plant-card">
-                    <div class="image">
-                        <img src="/assets/sidebar.png" alt="Olivier">
+                    <div class="heroCard">
+                        <img src="assets/sidebar.png" alt="Basilic Grand Vert">
+                        <div class="categorie">
+                            <p>Aromatique</p>
+                        </div>
+                        <div class="Stock-critique">
+                            <span><i class="fa-solid fa-triangle-exclamation"></i>Stock Critique</span>
+                        </div>
                     </div>
                     <div class="plant-infos">
-                        <span>Olivier</span>
-                        <small>Olea europaea</small>
+                        <div class="title">
+                            <span>Basilic</span>
+                            <small>Ocimum basilicum</small>
+                        </div>
+                        <div class="exposition">
+                            <i class="fa-regular fa-sun"></i>
+                            <span>Plein soleil</span>
+                        </div>
                         <hr>
-                        <span>En stock <small>3 unités</small></span>
-                        <span>Prix unitaire <small>400 dh</small></span>
+                        <div class="stat-item">
+                            <span class="stat-value">23 <small>En stock</small></span>
+                        </div>
+                        <div class="stat-item stat-right">
+                            <span class="stat-value">19 <small>DH</small></span>
+                        </div>
                     </div>
-                    <div>
-                        <button class="btn-modifier"><i class="fa-solid fa-pen-clip"></i>modifier</button>
-                        <button class="btn-supprimer"><i class="fa-solid fa-trash-can"></i>supprimer</button>
-                    </div>
-                </article>
-                <article class="plant-card">
-                    <div class="image">
-                        <img src="/assets/sidebar.png" alt="Olivier">
-                    </div>
-                    <div class="plant-infos">
-                        <span>Olivier</span>
-                        <small>Olea europaea</small>
-                        <hr>
-                        <span>En stock <small>3 unités</small></span>
-                        <span>Prix unitaire <small>400 dh</small></span>
-                    </div>
-                    <div>
-                        <button class="btn-modifier"><i class="fa-solid fa-pen-clip"></i>modifier</button>
-                        <button class="btn-supprimer"><i class="fa-solid fa-trash-can"></i>supprimer</button>
-                    </div>
-                </article>
-                <article class="plant-card">
-                    <div class="image">
-                        <img src="/assets/sidebar.png" alt="Olivier">
-                    </div>
-                    <div class="plant-infos">
-                        <span>Olivier</span>
-                        <small>Olea europaea</small>
-                        <hr>
-                        <span>En stock <small>3 unités</small></span>
-                        <span>Prix unitaire <small>400 dh</small></span>
-                    </div>
-                    <div>
-                        <button class="btn-modifier"><i class="fa-solid fa-pen-clip"></i>modifier</button>
-                        <button class="btn-supprimer"><i class="fa-solid fa-trash-can"></i>supprimer</button>
-                    </div>
-                </article>
-                <article class="plant-card">
-                    <div class="image">
-                        <img src="/assets/sidebar.png" alt="Olivier">
-                    </div>
-                    <div class="plant-infos">
-                        <span>Olivier</span>
-                        <small>Olea europaea</small>
-                        <hr>
-                        <span>En stock <small>3 unités</small></span>
-                        <span>Prix unitaire <small>400 dh</small></span>
-                    </div>
-                    <div>
+                    <div class="btns">
                         <button class="btn-modifier"><i class="fa-solid fa-pen-clip"></i>modifier</button>
                         <button class="btn-supprimer"><i class="fa-solid fa-trash-can"></i>supprimer</button>
                     </div>
                 </article>
 
+                <article class="plant-card">
+                    <div class="heroCard">
+                        <img src="assets/sidebar.png" alt="Basilic Grand Vert">
+                        <div class="categorie">
+                            <p>Aromatique</p>
+                        </div>
+                        <div class="Stock-critique" hidden>
+                            <span><i class="fa-solid fa-triangle-exclamation"></i>Stock Critique</span>
+                        </div>
+                    </div>
+                    <div class="plant-infos">
+                        <div class="title">
+                            <span>Basilic</span>
+                            <small>Ocimum basilicum</small>
+                        </div>
+                        <div class="exposition">
+                            <i class="fa-regular fa-sun"></i>
+                            <span>Plein soleil</span>
+                        </div>
+                        <hr>
+                        <div class="stat-item">
+                            <span class="stat-value">23 <small>En stock</small></span>
+                        </div>
+                        <div class="stat-item stat-right">
+                            <span class="stat-value">19 <small>DH</small></span>
+                        </div>
+                    </div>
+                    <div class="btns">
+                        <button class="btn-modifier"><i class="fa-solid fa-pen-clip"></i>modifier</button>
+                        <button class="btn-supprimer"><i class="fa-solid fa-trash-can"></i>supprimer</button>
+                    </div>
+                </article>
+
+                <article class="plant-card">
+                    <div class="heroCard">
+                        <img src="assets/sidebar.png" alt="Basilic Grand Vert">
+                        <div class="categorie">
+                            <p>Aromatique</p>
+                        </div>
+                        <div class="Stock-critique" hidden>
+                            <span><i class="fa-solid fa-triangle-exclamation"></i>Stock Critique</span>
+                        </div>
+                    </div>
+                    <div class="plant-infos">
+                        <div class="title">
+                            <span>Basilic</span>
+                            <small>Ocimum basilicum</small>
+                        </div>
+                        <div class="exposition">
+                            <i class="fa-regular fa-sun"></i>
+                            <span>Plein soleil</span>
+                        </div>
+                        <hr>
+                        <div class="stat-item">
+                            <span class="stat-value">23 <small>En stock</small></span>
+                        </div>
+                        <div class="stat-item stat-right">
+                            <span class="stat-value">19 <small>DH</small></span>
+                        </div>
+                    </div>
+                    <div class="btns">
+                        <button class="btn-modifier"><i class="fa-solid fa-pen-clip"></i>modifier</button>
+                        <button class="btn-supprimer"><i class="fa-solid fa-trash-can"></i>supprimer</button>
+                    </div>
+                </article>
+
+                <article class="plant-card">
+                    <div class="heroCard">
+                        <img src="assets/sidebar.png" alt="Basilic Grand Vert">
+                        <div class="categorie">
+                            <p>Aromatique</p>
+                        </div>
+                        <div class="Stock-critique" hidden>
+                            <span><i class="fa-solid fa-triangle-exclamation"></i>Stock Critique</span>
+                        </div>
+                    </div>
+                    <div class="plant-infos">
+                        <div class="title">
+                            <span>Basilic</span>
+                            <small>Ocimum basilicum</small>
+                        </div>
+                        <div class="exposition">
+                            <i class="fa-regular fa-sun"></i>
+                            <span>Plein soleil</span>
+                        </div>
+                        <hr>
+                        <div class="stat-item">
+                            <span class="stat-value">23 <small>En stock</small></span>
+                        </div>
+                        <div class="stat-item stat-right">
+                            <span class="stat-value">19 <small>DH</small></span>
+                        </div>
+                    </div>
+                    <div class="btns">
+                        <button class="btn-modifier"><i class="fa-solid fa-pen-clip"></i>modifier</button>
+                        <button class="btn-supprimer"><i class="fa-solid fa-trash-can"></i>supprimer</button>
+                    </div>
+                </article>
             </div>
         </section>
 
-        <dialog id="formAjoute">
-        <form>
-        </form>
-        </dialog>
     </main>
     <footer>
         <div class="logo">
@@ -202,5 +263,6 @@
         <small>Pensé pour le vivant</small>
     </footer>
 </body>
+<script type="module" src="/js/main.js"></script>
 
 </html>
