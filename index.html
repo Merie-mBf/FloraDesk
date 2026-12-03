@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk - Tableau de bord</title>
     <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
@@ -112,16 +113,16 @@
         <section id="inventaire">
             <input type="search" id="search" placeholder="rechercher par nom commun ou scientifique...">
             <select id="filter">
-                <option value="all" >Filtrer par catégoccrie</option>
+                <option value="all">Filtrer par catégoccrie</option>
             </select>
             <select id="trier">
-                    <option value="">Trier les plantes</option>
-                    <option value="nom-AZ">Nom (A-Z)</option>
-                    <option value="nom-ZA">Nom (Z-A)</option>
-                    <option value="prix-croissant">Prix croissant</option>
-                    <option value="prix-decroissant">Prix décroissant</option>
-                    <option value="stock-croissant">Stock croissant</option>
-                    <option value="stock-decroissant">Stock décroissant</option>
+                <option value="">Trier les plantes</option>
+                <option value="nom-AZ">Nom (A-Z)</option>
+                <option value="nom-ZA">Nom (Z-A)</option>
+                <option value="prix-croissant">Prix croissant</option>
+                <option value="prix-decroissant">Prix décroissant</option>
+                <option value="stock-croissant">Stock croissant</option>
+                <option value="stock-decroissant">Stock décroissant</option>
             </select>
             <div class="plants-grid"></div>
             <template id="plant-template">
@@ -199,7 +200,7 @@
 
                 <label for="prix">Prix *</label>
                 <input type="number" id="Prix" min="0" required>
-                
+
                 <label for="catégorie">Catégorie *</label>
                 <select name="catégorie" id="CategorieForm">
                     <option value="">Selectionner</option>
@@ -216,8 +217,7 @@
                 </select>
 
                 <label for="image-url">URL de l'image *</label>
-                <input type="url" id="imageUrl" name="imageUrl" placeholder="https://exemple.com/plante.jpg"
-                    required />
+                <input type="url" id="imageUrl" name="imageUrl" placeholder="https://exemple.com/plante.jpg" required />
 
                 <button type="submit" id="btn-enregistrer"><i class="fa-solid fa-plus"></i>Enregistrer</button>
                 <button type="reset" id="btn-fermer">Annuler</button>
@@ -241,4 +241,5 @@
 <script src="/js/main.js"></script>
 <script src="/js/filters.js"></script>
 <script src="/js/crud.js"></script>
+
 </html>
