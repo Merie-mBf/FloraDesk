@@ -89,9 +89,7 @@ function supprimerPlante(id) {
       });
     }
   });
-
 }
-
 
 container.addEventListener("click", function (event) {
 
