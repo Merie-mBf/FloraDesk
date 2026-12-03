@@ -1,7 +1,11 @@
-//affichage de la formulaire
 const btnOvrt = document.getElementById("btn-ouverte");
 const btnFrm = document.getElementById("btn-fermer");
+const selectCategory = document.querySelector("#filter");
+const Catégorie=document.querySelector("#CategorieForm");
+const Exposition=document.querySelector("#Exposition");
+const Irrigation=document.querySelector("#Irrigation");
 
+//affichage de la formulaire
 btnOvrt.addEventListener('click', () => {
     dialog.showModal();
 });
@@ -82,33 +86,30 @@ function calculeKPIS() {
 
     document.querySelector("#totale-inventaire strong").textContent = valeurTotale;
 }
-const selectCategory = document.querySelector("#filter");
-//categories
-function selectCategories() {
+
+
+//remplir les selects
+function remplirSelect(property, select) {
 
     const plants = readPlant();
-    let categories = [];
+    let values = [];
 
-    plants.forEach(function (categorie) {
+    plants.forEach(function (plant) {
 
-        if (!categories.includes(categorie.category)) {
+        if (!values.includes(plant[property])) {
 
-            categories.push(categorie.category);
+            values.push(plant[property]);
 
             let option = document.createElement("option");
 
-            option.value = categorie.category;
-            option.textContent = categorie.category;
+            option.value = plant[property];
+            option.textContent = plant[property];
 
-            selectCategory.appendChild(option);
+            select.appendChild(option);
         }
 
     });
 }
-
-selectCategories();
-
-
 
 
 
@@ -124,6 +125,9 @@ async function initApp() {
     }
     affichePlantes(plants);
     calculeKPIS();
-
+    remplirSelect("category", selectCategory);
+    remplirSelect("category", Catégorie);
+    remplirSelect("exposition", Exposition);
+    remplirSelect("watering", Irrigation);
 }
 initApp();
