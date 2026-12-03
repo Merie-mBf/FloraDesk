@@ -183,48 +183,61 @@
             </template>
         </section>
 
+
         <dialog id="dialog">
             <h4>Ajouter une plante</h4>
-            <p><i class="fa-solid fa-leaf"></i>
+            <p>
+                <i class="fa-solid fa-leaf"></i>
                 Une nouvelle pousse dans votre inventaire.
-                Les champs marqués d'un * sont obligatoires. </p>
-            <form id="Form">
-                <label for="nomC">Nom commun *</label>
+                Les champs marqués d'un * sont obligatoires.
+            </p>
+            <form id="Form" novalidate>
+                <label for="NomC">Nom commun *</label>
                 <input type="text" id="NomC" required>
+                <small class="error" id="errorNomC"></small>
 
-                <label for="nomS">Nom scientifique</label>
+                <label for="NomS">Nom scientifique *</label>
                 <input type="text" id="NomS" required>
+                <small class="error" id="errorNomS"></small>
 
-                <label for="quantité">Quantité *</label>
-                <input type="number" id="Quantité" min="0" required>
+                <label for="Quantité">Quantité *</label>
+                <input type="number" id="Quantité" min="0">
+                <small class="error" id="errorQuantite"></small>
 
-                <label for="prix">Prix *</label>
+                <label for="Prix">Prix *</label>
                 <input type="number" id="Prix" min="0" required>
+                <small class="error" id="errorPrix"></small>
 
-                <label for="catégorie">Catégorie *</label>
-                <select name="catégorie" id="CategorieForm">
-                    <option value="">Selectionner</option>
+                <label for="CategorieForm">Catégorie *</label>
+                <select name="catégorie" id="CategorieForm" required>
+                    <option value="">Sélectionner</option>
                 </select>
+                <small class="error" id="errorCategorie"></small>
 
-                <label for="exposition">Exposition *</label>
-                <select name="exposition" id="Exposition">
-                    <option value="">Selectionner</option>
+                <label for="Exposition">Exposition *</label>
+                <select name="exposition" id="Exposition" required>
+                    <option value="">Sélectionner</option>
                 </select>
+                <small class="error" id="errorExposition"></small>
 
-                <label for="irrigation">Irrigation *</label>
-                <select name="irrigation" id="Irrigation">
-                    <option value="">Selectionner</option>
+                <label for="Irrigation">Irrigation *</label>
+                <select name="irrigation" id="Irrigation" required>
+                    <option value="">Sélectionner</option>
                 </select>
+                <small class="error" id="errorIrrigation"></small>
 
-                <label for="image-url">URL de l'image *</label>
-                <input type="url" id="imageUrl" name="imageUrl" placeholder="https://exemple.com/plante.jpg" required />
+                <label for="imageUrl">URL de l'image *</label>
+                <input type="url" id="imageUrl" name="imageUrl" placeholder="https://exemple.com/plante.jpg" required>
+                <small class="error" id="errorImage"></small>
 
-                <button type="submit" id="btn-enregistrer"><i class="fa-solid fa-plus"></i>Enregistrer</button>
+                <button type="submit" id="btn-enregistrer">
+                    <i class="fa-solid fa-plus"></i> Enregistrer
+                </button>
                 <button type="reset" id="btn-fermer">Annuler</button>
             </form>
         </dialog>
-
     </main>
+
     <footer>
         <div class="logo">
             <i class="fa-solid fa-leaf"></i>
@@ -240,6 +253,7 @@
 <script src="/js/fetch.js"></script>
 <script src="/js/main.js"></script>
 <script src="/js/filters.js"></script>
+<script src="/js/validation.js"></script>
 <script src="/js/crud.js"></script>
 
 </html>

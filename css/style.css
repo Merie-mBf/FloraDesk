@@ -685,6 +685,18 @@ form #btn-fermer{
     background-color: #e6ece8;
 }
 
+.error {
+    color: red;
+    font-size: 12px;
+    display: block;
+    margin-top: 4px;
+    min-height: 0;
+}
+
+.error:not(:empty) {
+    margin-bottom: 8px;
+}
+
 footer {
     display: flex;
     align-items: center;

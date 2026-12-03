@@ -1,6 +1,5 @@
 const btnOvrt = document.getElementById("btn-ouverte");
 const btnFrm = document.getElementById("btn-fermer");
-const btnErg=document.getElementById("btn-enregistrer");
 const selectCategory = document.querySelector("#filter");
 const Catégorie=document.querySelector("#CategorieForm");
 const Exposition=document.querySelector("#Exposition");
@@ -14,9 +13,6 @@ btnFrm.addEventListener('click', () => {
     dialog.close();
 });
 
-btnErg.addEventListener('click', () => {
-    dialog.close();
-});
 
 
 //affichage date d'aujourdh'ui
