@@ -1,5 +1,6 @@
 const btnOvrt = document.getElementById("btn-ouverte");
 const btnFrm = document.getElementById("btn-fermer");
+const btnErg=document.getElementById("btn-enregistrer");
 const selectCategory = document.querySelector("#filter");
 const Catégorie=document.querySelector("#CategorieForm");
 const Exposition=document.querySelector("#Exposition");
@@ -13,10 +14,14 @@ btnFrm.addEventListener('click', () => {
     dialog.close();
 });
 
+btnErg.addEventListener('click', () => {
+    dialog.close();
+});
+
+
 //affichage date d'aujourdh'ui
 function afficherDate() {
-    document.querySelector("#date span").textContent =
-        new Date().toLocaleDateString("fr-FR");
+    document.querySelector("#date span").textContent = new Date().toLocaleDateString("fr-FR");
 }
 afficherDate();
 
@@ -52,7 +57,10 @@ function affichePlantes(plantes) {
         //stock et price
         card.querySelector(".quantity").textContent = plant.quantity;
         card.querySelector(".price").textContent = plant.price;
-
+        
+        //data-id btn supprimer
+        card.querySelector(".btn-supprimer").dataset.id = plant.id;
+        
         const stockCritique = card.querySelector(".Stock-critique span");
 
         if (plant.quantity <= 5) {

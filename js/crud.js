@@ -4,7 +4,9 @@ const NomS = document.querySelector("#NomS");
 const Prix = document.querySelector("#Prix");
 const Quantité = document.querySelector("#Quantité");
 const ImageUrl = document.querySelector("#imageUrl");
+const container = document.querySelector(".plants-grid");
 
+//Ajoute de plante
 function createId() {
 
   const Plants = readPlant();
@@ -47,4 +49,57 @@ Form.addEventListener("submit", function (event) {
   affichePlantes(readPlant());
 
   calculeKPIS();
+
+});
+
+
+//Suppression d'une plante
+function filterPlanteParId(id) {
+  const plants = readPlant();
+  return plants.filter(plant => plant.id != id);
+}
+
+function supprimerPlante(id) {
+
+  Swal.fire({
+    title: "Êtes-vous sûr ?",
+    text: "Cette plante sera supprimée définitivement !",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#2f6f3a",
+    cancelButtonColor: "#c0392b",
+    confirmButtonText: "Oui, supprimer !",
+    cancelButtonText: "Annuler"
+  }).then((result) => {
+
+    if (result.isConfirmed) {
+
+      const PlantsFltr = filterPlanteParId(id);
+
+      savePlant(PlantsFltr);
+
+      affichePlantes(readPlant());
+
+      calculeKPIS();
+
+      Swal.fire({
+        title: "Supprimée !",
+        text: "La plante a été supprimée avec succès.",
+        icon: "success"
+      });
+    }
+  });
+
+}
+
+
+container.addEventListener("click", function (event) {
+
+  const button = event.target.closest(".btn-supprimer");
+
+  if (button) {
+    const id = button.dataset.id;
+    supprimerPlante(id);
+  }
+
 });
