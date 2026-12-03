@@ -42,13 +42,29 @@ function ajouterPlante() {
 }
 Form.addEventListener("submit", function (event) {
 
-  event.preventDefault();
+    event.preventDefault();
 
-  ajouterPlante();
+    const resultat = validerForm(
+        NomC.value.trim(),
+        NomS.value.trim(),
+        Quantité.value,
+        Prix.value,
+        Catégorie.value,
+        Exposition.value,
+        Irrigation.value,
+        ImageUrl.value.trim()
+    );
 
-  affichePlantes(readPlant());
+    if (resultat) {
 
-  calculeKPIS();
+        ajouterPlante();
+
+        affichePlantes(readPlant());
+
+        calculeKPIS();
+
+        dialog.close();
+    }
 
 });
 
@@ -101,3 +117,6 @@ container.addEventListener("click", function (event) {
   }
 
 });
+
+
+//
