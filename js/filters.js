@@ -54,6 +54,10 @@ function rechercheFilterTrier() {
             results.sort((a, b) => a.quantity - b.quantity);
             break;
 
+        case "stock-decroissant":
+            results.sort((a, b) => b.quantity - a.quantity);
+            break;
+
         default:
             break;
     }
