@@ -9,7 +9,7 @@ btnFrm.addEventListener('click', () => {
     dialog.close();
 });
 
-//affiche date d'aujourdh'ui
+//affichage date d'aujourdh'ui
 function afficherDate() {
     document.querySelector("#date span").textContent =
         new Date().toLocaleDateString("fr-FR");
@@ -17,14 +17,14 @@ function afficherDate() {
 afficherDate();
 
 //affichage des plantes
-function affichePlantes(data) {
+function affichePlantes(plantes) {
 
     const container = document.querySelector(".plants-grid");
     const template = document.querySelector("#plant-template");
 
     container.innerHTML = "";
 
-    data.plants.forEach(plant => {
+    plantes.forEach(plant => {
 
         //copie de la card
         const card = template.content.cloneNode(true);
@@ -56,25 +56,74 @@ function affichePlantes(data) {
             card.querySelector(".Stock-critique").hidden = false;
         }
         container.appendChild(card);
+    });
+
+}
+
+//references Ki7seb ch7al men plante f l'liste ba9i 3endha stock (quantity > 0)
+// Calcule des KPIs
+function calculeKPIS() {
+
+    const plants = readPlant();
+
+    const references = plants.filter(plant => plant.quantity > 0).length;
+
+    const quantiteTotale = plants.reduce((total, plant) => {
+        return total + Number(plant.quantity);
+    }, 0);
+
+    const valeurTotale = plants.reduce((total, plant) => {
+        return total + (Number(plant.quantity) * Number(plant.price));
+    }, 0);
+    console.log(valeurTotale)
+    document.querySelector("#references-stock strong").textContent = references;
+
+    document.querySelector("#quantite-unites strong").textContent = quantiteTotale;
+
+    document.querySelector("#totale-inventaire strong").textContent = valeurTotale;
+}
+const selectCategory = document.querySelector("#filter");
+//categories
+function selectCategories() {
+
+    const plants = readPlant();
+    let categories = [];
+
+    plants.forEach(function (categorie) {
+
+        if (!categories.includes(categorie.category)) {
+
+            categories.push(categorie.category);
+
+            let option = document.createElement("option");
+
+            option.value = categorie.category;
+            option.textContent = categorie.category;
+
+            selectCategory.appendChild(option);
+        }
 
     });
 }
 
+selectCategories();
+
+
+
+
+
 //initalisation d'app
 async function initApp() {
-
     let plants = readPlant();
 
     if (plants.length === 0) {
-
-        const data = await getPlants();
-
-        plants = data.plants;
-
-        savePlant(plants);
+        plants = await getPlants();
+        if (plants.length > 0) {
+            savePlant(plants);
+        }
     }
+    affichePlantes(plants);
+    calculeKPIS();
 
-    affichePlantes({ plants });
 }
-
 initApp();
