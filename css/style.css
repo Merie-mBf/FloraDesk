@@ -711,3 +711,242 @@ footer p {
     margin-right: auto;
 }
 
+/* responsive tabelette */
+@media screen and (max-width: 1024px) {
+
+    header {
+        padding: 0 24px;
+    }
+
+    #navigation nav {
+        gap: 18px;
+    }
+
+    main {
+        padding: 24px 20px;
+    }
+
+    .text h2 {
+        font-size: 32px;
+    }
+
+    .kpi {
+        flex-wrap: wrap;
+    }
+
+    .kpi article {
+        flex: 1 1 40%;
+    }
+
+    .plants-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #inventaire {
+        grid-template-columns: 1fr 180px 180px;
+    }
+
+    .meteoInfos {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .temperature {
+        flex: 1 1 100%;
+    }
+
+    .meteoInfos > div:not(.temperature) {
+        flex: 1;
+        padding-left: 15px;
+    }
+
+    footer {
+        padding: 24px;
+    }
+}
+
+
+/*responsive mobile*/
+@media screen and (max-width: 600px) {
+
+    header {
+        height: auto;
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo {
+        padding-bottom: 0;
+    }
+
+    .logo h1 {
+        font-size: 23px;
+    }
+
+    #navigation {
+        width: 100%;
+    }
+
+    #navigation nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 8px 0;
+    }
+
+    #date {
+        justify-self: center;
+        font-size: 12px;
+    }
+
+    main {
+        padding: 20px 14px 35px;
+    }
+
+    section {
+        scroll-margin-top: 150px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px 20px;
+    }
+
+    .text h2 {
+        font-size: 27px;
+    }
+
+    .text p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    #btnAjout button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .kpi {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .kpi article {
+        flex: 1;
+        padding: 20px;
+    }
+
+    .meteoHeader {
+        padding: 20px 16px 0;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .titre {
+        flex-wrap: wrap;
+    }
+
+    .titre h3 {
+        font-size: 16px;
+    }
+
+    .meteoInfos {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px 16px;
+        gap: 20px;
+    }
+
+    .temperature {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .temperature strong {
+        font-size: 32px;
+        padding-bottom: 0;
+    }
+
+    .meteoInfos > div:not(.temperature) {
+        padding: 12px 0 0;
+        border-left: none;
+        border-top: 1px solid var(--bordure);
+    }
+
+    .meteoConseil {
+        padding: 14px 16px;
+    }
+
+    .meteoConseil p {
+        align-items: flex-start;
+        line-height: 1.6;
+    }
+
+    #inventaire {
+        grid-template-columns: 1fr;
+    }
+
+    #inventaire select,
+    #inventaire input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .plants-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .heroCard {
+        height: 200px;
+    }
+
+    .plant-infos {
+        padding: 16px 14px 0;
+        gap: 8px;
+    }
+
+    .plant-infos .title > span:first-child {
+        font-size: 16px;
+    }
+
+    .plant-infos .conditions {
+        gap: 8px;
+    }
+
+    .btns {
+        padding: 15px;
+        gap: 8px;
+    }
+
+    #dialog {
+        width: calc(100% - 30px);
+        max-width: none;
+        max-height: 85vh;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    form {
+        gap: 14px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 12px;
+    }
+
+    footer p {
+        margin-right: 0;
+        line-height: 1.6;
+    }
+
+}
