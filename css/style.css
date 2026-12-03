@@ -550,6 +550,32 @@ input {
     background: #fdeceb;
 }
 
+.mesg-errur {
+    grid-column: 1 / -1;
+    
+    padding: 55px 20px;
+    text-align: center;
+    background-color: var(--vert-clair);
+    border: 1px dashed var(--vert-fonce);
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.mesg-errur h3 {
+    color: var(--rouge);
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.mesg-errur p {
+    color: var(--gris);
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 auto;
+    max-width: 450px;
+}
+
 #dialog {
     padding: 30px;
     border-radius: 10px;

@@ -44,17 +44,17 @@
                 <article id="references-stock">
                     <span>Références en stock</span>
                     <i class="fa-solid fa-seedling"></i>
-                    <p><strong>7</strong>variétés de plantes</p>
+                    <p><strong>0</strong>variétés de plantes</p>
                 </article>
                 <article id="quantite-unites">
                     <span>Quantité totale d'unités</span>
                     <i class="fa-solid fa-boxes-stacked"></i>
-                    <p><strong>248</strong>plantes à cultiver</p>
+                    <p><strong>0</strong> plantes à cultiver</p>
                 </article>
                 <article id="totale-inventaire">
                     <span>Valeur totale de l'inventaire</span>
                     <i class="fa-solid fa-book-journal-whills"></i>
-                    <p><strong>16 075 DH</strong>de patrimoine végétal</p>
+                    <p><strong>0</strong>DH</p>
                 </article>
             </div>
         </section>
@@ -112,10 +112,15 @@
         <section id="inventaire">
             <input type="search" id="search" placeholder="rechercher par nom commun ou scientifique...">
             <select id="filter">
-                <option value="all">Filtrer par catégoccrie</option>
+                <option value="all" >Filtrer par catégoccrie</option>
             </select>
-            <select id="trie">
-                <option value="ajout">Trier les plantes</option>
+            <select id="trier">
+                    <option value="">Trier les plantes</option>
+                    <option value="nom-AZ">Nom (A-Z)</option>
+                    <option value="nom-ZA">Nom (Z-A)</option>
+                    <option value="prix-croissant">Prix croissant</option>
+                    <option value="prix-decroissant">Prix décroissant</option>
+                    <option value="stock-croissant">Quantite en stock</option>
             </select>
             <div class="plants-grid"></div>
             <template id="plant-template">
@@ -226,9 +231,10 @@
         <small>Pensé pour le vivant</small>
     </footer>
 </body>
+
 <script src="/js/localStorage.js"></script>
 <script src="/js/fetch.js"></script>
 <script src="/js/main.js"></script>
-
-
+<script src="/js/filters.js"></script>
+<script src="/js/crud.js"></script>
 </html>
