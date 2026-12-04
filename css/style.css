@@ -1,0 +1,966 @@
+:root {
+    --vert-fonce: #24472b;
+    --vert: #2f6f3a;
+    --vert-clair: #e8eddc;
+    --fond: #f7f8f4;
+    --blanc: #ffffff;
+    --bordure: #e3e7d9;
+    --gris: #6b7566;
+    --creme: #fffdf5;
+    --rouge: #c0392b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family:"inter";
+    background: var(--fond);
+    color: var(--vert-fonce);
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 88px;
+    padding: 0 48px;
+    background: var(--blanc);
+    border-bottom: 1px solid var(--bordure);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    padding-bottom: 10px;
+    gap: 10px;
+}
+
+.logo i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: var(--vert);
+    color: var(--blanc);
+    font-size: 22px;
+}
+
+.logo h1 {
+    font-size: 28px;
+    font-weight: 700;
+    justify-content: center;
+}
+
+.logo h1 span {
+    font-weight: 400;
+}
+
+#navigation nav {
+    display: flex;
+    gap: 40px;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 8px;
+    height: 100%;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1;
+    color: var(--gris);
+    border-bottom: 3px solid transparent;
+}
+
+nav a:hover {
+    color: var(--vert);
+    border-bottom-color: var(--vert);
+}
+
+nav a:first-child {
+    color: var(--vert);
+}
+
+#date{
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--vert-fonce);
+}
+
+
+main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+}
+
+main>span {
+    display: block;
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: var(--gris);
+}
+
+section {
+    margin-bottom: 32px;
+    scroll-margin-top: 110px;
+}
+
+#dasbord {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 40px;
+    border: 1px solid var(--bordure);
+    border-radius: 24px;
+    background:
+        linear-gradient(20deg, #e8edde 30%, rgba(232, 237, 222, 0.3)),
+        url("/assets/image.png"),
+        #dfe6d0;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+}
+
+.text span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--vert);
+}
+
+.text h2 {
+    margin: 8px 0;
+    font-size: 40px;
+}
+
+.text p {
+    color: var(--gris);
+}
+
+#btnAjout button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    background: var(--vert);
+    color: var(--blanc);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+#btnAjout button:hover {
+    background: var(--vert-fonce);
+}
+
+.kpi {
+    display: flex;
+    gap: 24px;
+}
+
+.kpi article {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    row-gap: 20px;
+    padding: 28px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 20px;
+}
+
+.kpi article span {
+    font-size: 15px;
+}
+
+.kpi article i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--vert-clair);
+    color: var(--vert);
+}
+
+.kpi article p {
+    width: 100%;
+    font-size: 14px;
+    color: var(--gris);
+}
+
+.kpi article p strong {
+    margin-right: 8px;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--vert-fonce);
+}
+
+#meteo {
+    background: var(--creme);
+    border: 1px solid var(--bordure);
+    border-radius: 20px;
+}
+
+.meteoHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 28px 0;
+}
+
+.titre {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.titre h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.titre span {
+    padding: 2px 10px;
+    border: 1px solid var(--bordure);
+    border-radius: 20px;
+    background: var(--blanc);
+    font-size: 12px;
+    color: var(--vert);
+    font-weight: bold;
+}
+
+.meteoInfos {
+    display: flex;
+    align-items: center;
+    padding: 16px 28px 28px;
+}
+
+.temperature {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1.5;
+}
+
+.temperature i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #fdf0cf;
+    color: #e0a526;
+    font-size: 36px;
+}
+
+#tem {
+    display: block;
+
+}
+
+.temperature strong {
+    font-size: 40px;
+    padding-bottom: 50px;
+
+}
+
+.temperature span {
+    color: var(--gris);
+    margin-top: 6px;
+}
+
+.meteoInfos>div:not(.temperature) {
+    flex: 1;
+    padding-left: 32px;
+    border-left: 1px solid var(--bordure);
+}
+
+.meteoInfos>div span {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: var(--gris);
+}
+
+.meteoInfos>div strong {
+    font-size: 26px;
+}
+
+.meteoConseil {
+    padding: 14px 28px;
+    border-top: 1px solid var(--bordure);
+    background: #f8f6e9;
+    font-size: 14px;
+    color: var(--gris);
+}
+
+.meteoConseil p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.meteoConseil strong {
+    color: var(--vert-fonce);
+}
+
+select,
+input {
+    padding: 12px 16px;
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    background: var(--blanc);
+    font: inherit;
+    color: var(--vert-fonce);
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 1px rgba(6, 125, 50, 0.1);
+}
+
+#inventaire {
+    display: grid;
+    grid-template-columns: 1fr 240px 240px;
+    gap: 16px;
+}
+
+.plants-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 8px;
+}
+
+.plant-card {
+    overflow: hidden;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.plant-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.heroCard {
+    height: 220px;
+    background: #eef0e3;
+    position: relative;
+}
+
+.heroCard img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.heroCard .categorie {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+}
+
+.heroCard .categorie p {
+    margin: 0;
+    padding: 6px 14px;
+    background: var(--vert-clair);
+    color: var(--vert);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.Stock-critique {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.Stock-critique span {
+    background-color: var(--blanc);
+    color: var(--rouge);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.plant-infos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 4px 12px;
+    padding: 20px 20px 0;
+}
+
+.plant-infos .title {
+    height: 50px;
+}
+
+.plant-infos .title > span:first-child {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--vert-fonce);
+    display: block;
+}
+
+.plant-infos .title > small {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--gris);
+    display: block;
+    margin-top: 2px;
+}
+
+.plant-infos .conditions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-top: 4px;
+    gap: 6px;
+}
+
+.plant-infos .exposition,
+.plant-infos .irrigation {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.plant-infos .exposition ,.irrigation{
+    color: var(--gris);
+}
+
+.plant-infos .exposition i {
+    font-size: 15px;
+    color: #d97706;
+}
+
+.plant-infos .irrigation i {
+    font-size: 12px;
+    color: #0284c7;
+}
+
+.plant-infos hr {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 16px 0;
+    border: none;
+    border-top: 1px solid var(--bordure);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-right {
+    text-align: right;
+}
+
+.stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--vert-fonce);
+    line-height: 1.1;
+}
+
+.stat-value small {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gris);
+}
+
+.stat-right .stat-value {
+    color: var(--vert);
+}
+
+.btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 20px;
+}
+
+.btn-modifier,
+.btn-supprimer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    background: var(--blanc);
+    font: inherit;
+    font-weight: 500;
+    text-transform: capitalize;
+    color: var(--vert);
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-supprimer {
+    color: var(--rouge);
+}
+
+.btn-modifier:hover {
+    background: var(--vert-clair);
+}
+
+.btn-supprimer:hover {
+    background: #fdeceb;
+}
+
+.mesg-errur {
+    grid-column: 1 / -1;
+    
+    padding: 55px 20px;
+    text-align: center;
+    background-color: var(--vert-clair);
+    border: 1px dashed var(--vert-fonce);
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.mesg-errur h3 {
+    color: var(--rouge);
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.mesg-errur p {
+    color: var(--gris);
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 auto;
+    max-width: 450px;
+}
+
+#dialog {
+    padding: 30px;
+    border-radius: 10px;
+    border: none;
+    margin: auto;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: #ffffff;
+    color: #1e2923;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+#dialog h4 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #161d19;
+}
+
+#dialog p {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    color: #55655c;
+    line-height: 1.5;
+}
+
+#dialog .fa-leaf {
+    color: #2e7d32;
+    margin-right: 6px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+form label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1e2923;
+    margin-bottom: -8px;
+}
+
+form input,
+form select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d0d7d3;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1e2923;
+    background-color: #ffffff;
+    box-sizing: border-box;
+}
+
+form input::placeholder {
+    color: #9aa8a0;
+}
+
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.14);
+}
+
+form button {
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+}
+
+form #btn-enregistrer {
+    background-color: #2e7d32;
+    color: #ffffff;
+}
+
+form #btn-enregistrer:hover {
+    background-color: #256829;
+}
+
+form #btn-fermer {
+    background-color: #f3f6f4;
+    color: #2a362f;
+    border: 1px solid #d0d7d3;
+}
+
+form #btn-fermer{
+    background-color: #e6ece8;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+    display: block;
+    margin-top: 4px;
+    min-height: 0;
+}
+
+footer {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 48px;
+    border-top: 1px solid var(--bordure);
+    background: var(--blanc);
+    font-size: 14px;
+    color: var(--gris);
+}
+
+footer .logo i {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+}
+
+footer .logo h1 {
+    font-size: 24px;
+    color: var(--vert-fonce);
+}
+
+footer p {
+    margin-right: auto;
+}
+
+/* responsive tabelette */
+@media screen and (max-width: 1024px) {
+
+    header {
+        padding: 0 24px;
+    }
+
+    #navigation nav {
+        gap: 18px;
+    }
+
+    main {
+        padding: 24px 20px;
+    }
+
+    .text h2 {
+        font-size: 32px;
+    }
+
+    .kpi {
+        flex-wrap: wrap;
+    }
+
+    .kpi article {
+        flex: 1 1 40%;
+    }
+
+    .plants-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #inventaire {
+        grid-template-columns: 1fr 180px 180px;
+    }
+
+    .meteoInfos {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .temperature {
+        flex: 1 1 100%;
+    }
+
+    .meteoInfos > div:not(.temperature) {
+        flex: 1;
+        padding-left: 15px;
+    }
+
+    footer {
+        padding: 24px;
+    }
+}
+
+
+/*responsive mobile*/
+@media screen and (max-width: 600px) {
+
+    header {
+        height: auto;
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo {
+        padding-bottom: 0;
+    }
+
+    .logo h1 {
+        font-size: 23px;
+    }
+
+    #navigation {
+        width: 100%;
+    }
+
+    #navigation nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 8px 0;
+    }
+
+    #date {
+        justify-self: center;
+        font-size: 12px;
+    }
+
+    main {
+        padding: 20px 14px 35px;
+    }
+
+    section {
+        scroll-margin-top: 150px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px 20px;
+    }
+
+    .text h2 {
+        font-size: 27px;
+    }
+
+    .text p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    #btnAjout button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .kpi {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .kpi article {
+        flex: 1;
+        padding: 20px;
+    }
+
+    .meteoHeader {
+        padding: 20px 16px 0;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .titre {
+        flex-wrap: wrap;
+    }
+
+    .titre h3 {
+        font-size: 16px;
+    }
+
+    .meteoInfos {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px 16px;
+        gap: 20px;
+    }
+
+    .temperature {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .temperature strong {
+        font-size: 32px;
+        padding-bottom: 0;
+    }
+
+    .meteoInfos > div:not(.temperature) {
+        padding: 12px 0 0;
+        border-left: none;
+        border-top: 1px solid var(--bordure);
+    }
+
+    .meteoConseil {
+        padding: 14px 16px;
+    }
+
+    .meteoConseil p {
+        align-items: flex-start;
+        line-height: 1.6;
+    }
+
+    #inventaire {
+        grid-template-columns: 1fr;
+    }
+
+    #inventaire select,
+    #inventaire input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .plants-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .heroCard {
+        height: 200px;
+    }
+
+    .plant-infos {
+        padding: 16px 14px 0;
+        gap: 8px;
+    }
+
+    .plant-infos .title > span:first-child {
+        font-size: 16px;
+    }
+
+    .plant-infos .conditions {
+        gap: 8px;
+    }
+
+    .btns {
+        padding: 15px;
+        gap: 8px;
+    }
+
+    #dialog {
+        width: calc(100% - 30px);
+        max-width: none;
+        max-height: 85vh;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    form {
+        gap: 14px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 12px;
+    }
+
+    footer p {
+        margin-right: 0;
+        line-height: 1.6;
+    }
+
+}
