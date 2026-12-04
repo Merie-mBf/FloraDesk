@@ -25,16 +25,31 @@ async function getPlants() {
 }
 
 async function fetchVilles(nomVille) {
-    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(nomVille)}&count=10&language=fr&countryCode=MA`;
-    const response = await fetch(url);
-    const data = await response.json();
-    return data.results || [];
-
+    try {
+        const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(nomVille)}&count=10&language=fr&countryCode=MA`;
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error("Impossible de charger les villes");
+        }
+        const data = await response.json();
+        return data.results || [];
+    } catch (error) {
+        console.error("Erreur dans fetchVilles :", error.message);
+        return [];
+    }
 }
 
 async function fetchMeteo(latitude, longitude) {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,precipitation&timezone=auto`; const response = await fetch(url);
-    const data = await response.json();
-
-    return data.current;
+    try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,precipitation&timezone=auto`;
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error("Impossible de charger les données météo");
+        }
+        const data = await response.json();
+        return data.current;
+    } catch (error) {
+        console.error("Erreur dans fetchMeteo :", error.message);
+        return null;
+    }
 }

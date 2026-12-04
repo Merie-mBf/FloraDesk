@@ -318,7 +318,8 @@ section {
 .meteoConseil {
     padding: 14px 28px;
     border-top: 1px solid var(--bordure);
-    background: #f8f6e9;
+    border-radius:0px 0px 20px 20px ;
+    background: var(--vert-clair);
     font-size: 14px;
     color: var(--gris);
 }
