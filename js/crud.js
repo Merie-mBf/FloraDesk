@@ -6,6 +6,8 @@ const Quantité = document.querySelector("#Quantité");
 const ImageUrl = document.querySelector("#imageUrl");
 const container = document.querySelector(".plants-grid");
 
+let idPlantModifier = null;
+
 //Ajoute de plante
 function createId() {
 
@@ -21,9 +23,7 @@ function createId() {
 }
 
 function ajouterPlante() {
-
   const Plants = readPlant();
-
   const newPlant = {
     id: createId(),
     name: NomC.value,
@@ -38,34 +38,41 @@ function ajouterPlante() {
 
   Plants.push(newPlant);
   savePlant(Plants);
-
 }
 Form.addEventListener("submit", function (event) {
 
-    event.preventDefault();
+  event.preventDefault();
 
-    const resultat = validerForm(
-        NomC.value.trim(),
-        NomS.value.trim(),
-        Quantité.value,
-        Prix.value,
-        Catégorie.value,
-        Exposition.value,
-        Irrigation.value,
-        ImageUrl.value.trim()
-    );
+  const resultat = validerForm(
+    NomC.value.trim(),
+    NomS.value.trim(),
+    Quantité.value,
+    Prix.value,
+    Catégorie.value,
+    Exposition.value,
+    Irrigation.value,
+    ImageUrl.value.trim()
+  );
 
-    if (resultat) {
+  if (resultat) {
 
-        ajouterPlante();
-
-        affichePlantes(readPlant());
-
-        calculeKPIS();
-
-        dialog.close();
+    if (idPlantModifier === null) {
+      ajouterPlante();
+    } else {
+      modifierPlante(idPlantModifier);
     }
 
+    affichePlantes(readPlant());
+    calculeKPIS();
+
+    dialog.close();
+    Form.reset();
+    effacerErreurs();
+
+    idPlantModifier = null;
+
+    document.querySelector("#btn-enregistrer").textContent = "Enregistrer";
+  }
 });
 
 
@@ -110,13 +117,69 @@ function supprimerPlante(id) {
 container.addEventListener("click", function (event) {
 
   const button = event.target.closest(".btn-supprimer");
-
   if (button) {
     const id = button.dataset.id;
     supprimerPlante(id);
   }
-
 });
 
 
-//
+//modifier plante
+container.addEventListener("click", function (event) {
+
+  const button = event.target.closest(".btn-modifier");
+
+  if (button) {
+    const id = button.dataset.id;
+
+    const plants = readPlant();
+
+    const plante = plants.find(function (plant) {
+      return plant.id === id;
+    });
+
+    console.log(plante);
+    if (plante) {
+      idPlantModifier = id;
+
+      NomC.value = plante.name;
+      NomS.value = plante.scientificName;
+      Catégorie.value = plante.category;
+      Exposition.value = plante.exposition;
+      Irrigation.value = plante.watering;
+      Quantité.value = plante.quantity;
+      Prix.value = plante.price;
+      ImageUrl.value = plante.image;
+
+      effacerErreurs();
+
+      document.querySelector("#btn-enregistrer").textContent = "Modifier";
+
+      dialog.showModal();
+    }
+  }
+});
+
+function modifierPlante(id) {
+  const Plants = readPlant();
+
+  const index = Plants.findIndex(function (plant) {
+    return plant.id === id;
+  });
+
+  if (index !== -1) {
+    Plants[index] = {
+      ...Plants[index],
+      name: NomC.value,
+      scientificName: NomS.value,
+      category: Catégorie.value,
+      exposition: Exposition.value,
+      watering: Irrigation.value,
+      quantity: Number(Quantité.value),
+      price: Number(Prix.value),
+      image: ImageUrl.value
+    };
+  }
+
+  savePlant(Plants);
+}
