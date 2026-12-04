@@ -343,6 +343,13 @@ input {
     color: var(--vert-fonce);
 }
 
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 1px rgba(6, 125, 50, 0.1);
+}
+
 #inventaire {
     display: grid;
     grid-template-columns: 1fr 240px 240px;
@@ -657,7 +664,6 @@ form button {
     border-radius: 8px;
     font-size: 14px;
     font-weight: 600;
-    font-family: inherit;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -691,10 +697,6 @@ form #btn-fermer{
     display: block;
     margin-top: 4px;
     min-height: 0;
-}
-
-.error:not(:empty) {
-    margin-bottom: 8px;
 }
 
 footer {

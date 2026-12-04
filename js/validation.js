@@ -53,3 +53,13 @@ function validerForm(nomC, nomS, quantite, prix, categorie, exposition, irrigati
     }
     return valide;
 }
+
+function effacerErreurs() {
+    document.querySelectorAll(".error").forEach(msg => {
+        msg.textContent = "";
+    });
+
+    document.querySelectorAll("input, select").forEach(champ => {
+        champ.classList.remove("invalid", "valid");
+    });
+}

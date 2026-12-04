@@ -1,15 +1,29 @@
 const btnOvrt = document.getElementById("btn-ouverte");
 const btnFrm = document.getElementById("btn-fermer");
 const selectCategory = document.querySelector("#filter");
-const Catégorie=document.querySelector("#CategorieForm");
-const Exposition=document.querySelector("#Exposition");
-const Irrigation=document.querySelector("#Irrigation");
+const Catégorie = document.querySelector("#CategorieForm");
+const Exposition = document.querySelector("#Exposition");
+const Irrigation = document.querySelector("#Irrigation");
 
 //affichage de la formulaire
-btnOvrt.addEventListener('click', () => {
+btnOvrt.addEventListener("click", () => {
+    idPlantModifier = null;
+
+    Form.reset();
+    effacerErreurs();
+
+    document.querySelector("#btn-enregistrer").textContent = "Enregistrer";
+
     dialog.showModal();
 });
-btnFrm.addEventListener('click', () => {
+btnFrm.addEventListener("click", () => {
+    Form.reset();
+    effacerErreurs();
+
+    idPlantModifier = null;
+
+    document.querySelector("#btn-enregistrer").textContent = "Enregistrer";
+
     dialog.close();
 });
 
@@ -53,10 +67,11 @@ function affichePlantes(plantes) {
         //stock et price
         card.querySelector(".quantity").textContent = plant.quantity;
         card.querySelector(".price").textContent = plant.price;
-        
-        //data-id btn supprimer
+
+        //data-id btn supprimer et modifier
         card.querySelector(".btn-supprimer").dataset.id = plant.id;
-        
+        card.querySelector(".btn-modifier").dataset.id = plant.id;
+
         const stockCritique = card.querySelector(".Stock-critique span");
 
         if (plant.quantity <= 5) {
