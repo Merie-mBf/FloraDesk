@@ -67,12 +67,9 @@
                     <span>● En direct</span>
                 </div>
                 <div class="selectVille">
-                    <select aria-label="Choisir une ville">
-                        <option value="rabat" selected>Rabat</option>
-                        <option value="casablanca">Casablanca</option>
-                        <option value="marrakech">Marrakech</option>
-                        <option value="agadir">Agadir</option>
-                    </select>
+                    <label for="ville">Choisir une ville :</label>
+                    <input type="text" id="inputVille" list="listVilles" placeholder="Tapez une ville...">
+                    <datalist id="listVilles"></datalist>
                 </div>
             </div>
 
@@ -255,5 +252,6 @@
 <script src="/js/filters.js"></script>
 <script src="/js/validation.js"></script>
 <script src="/js/crud.js"></script>
+<script src="/js/meteo.js"></script>
 
 </html>

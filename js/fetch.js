@@ -24,3 +24,11 @@ async function getPlants() {
     }
 }
 
+async function fetchVilles(nomVille) {
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(nomVille)}&count=10&language=fr&countryCode=MA`;
+    const response = await fetch(url);
+    const data = await response.json();
+    return data.results || [];
+    
+}
+
