@@ -113,7 +113,6 @@ function supprimerPlante(id) {
     }
   });
 }
-
 container.addEventListener("click", function (event) {
 
   const button = event.target.closest(".btn-supprimer");
@@ -163,23 +162,18 @@ container.addEventListener("click", function (event) {
 function modifierPlante(id) {
   const Plants = readPlant();
 
-  const index = Plants.findIndex(function (plant) {
-    return plant.id === id;
+  Plants.forEach(function (plant) {
+    if (plant.id === id) {
+      plant.name = NomC.value;
+      plant.scientificName = NomS.value;
+      plant.category = Catégorie.value;
+      plant.exposition = Exposition.value;
+      plant.watering = Irrigation.value;
+      plant.quantity = Number(Quantité.value);
+      plant.price = Number(Prix.value);
+      plant.image = ImageUrl.value;
+    }
   });
-
-  if (index !== -1) {
-    Plants[index] = {
-      ...Plants[index],
-      name: NomC.value,
-      scientificName: NomS.value,
-      category: Catégorie.value,
-      exposition: Exposition.value,
-      watering: Irrigation.value,
-      quantity: Number(Quantité.value),
-      price: Number(Prix.value),
-      image: ImageUrl.value
-    };
-  }
 
   savePlant(Plants);
 }

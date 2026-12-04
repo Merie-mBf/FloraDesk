@@ -7,23 +7,12 @@ const Irrigation = document.querySelector("#Irrigation");
 
 //affichage de la formulaire
 btnOvrt.addEventListener("click", () => {
-    idPlantModifier = null;
-
-    Form.reset();
     effacerErreurs();
-
-    document.querySelector("#btn-enregistrer").textContent = "Enregistrer";
-
     dialog.showModal();
 });
 btnFrm.addEventListener("click", () => {
     Form.reset();
     effacerErreurs();
-
-    idPlantModifier = null;
-
-    document.querySelector("#btn-enregistrer").textContent = "Enregistrer";
-
     dialog.close();
 });
 
@@ -83,7 +72,6 @@ function affichePlantes(plantes) {
 
 }
 
-//references Ki7seb ch7al men plante f l'liste ba9i 3endha stock (quantity > 0)
 // Calcule des KPIs
 function calculeKPIS() {
 
@@ -129,8 +117,6 @@ function remplirSelect(property, select) {
 
     });
 }
-
-
 
 //initalisation d'app
 async function initApp() {

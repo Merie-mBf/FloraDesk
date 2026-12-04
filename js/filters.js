@@ -21,7 +21,6 @@ function rechercheFilterTrier() {
     );
 
     switch (sortValue) {
-
         case "nom-AZ":
             results.sort((a, b) => {
                 if (a.name > b.name) {
