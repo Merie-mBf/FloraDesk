@@ -4,7 +4,8 @@ const temperature = document.querySelector("#tem strong");
 const vent = document.querySelector(".vent strong");
 const humidite = document.querySelector(".Humidite strong");
 const precipitation = document.querySelector(".precipitations strong");
-
+const conseilMeteo = document.querySelector("#conseilMeteo");
+const iconeMeteo = document.querySelector("#iconeMeteo");
 
 let villes = [];
 
@@ -26,16 +27,127 @@ inputVille.addEventListener("input", async () => {
 });
 
 
-
 inputVille.addEventListener("change", async () => {
-    const villeChoisie = villes.find(ville => ville.name === inputVille.value);
+    const villeChoisie = villes.find(
+        ville => ville.name === inputVille.value
+    );
+    if (!villeChoisie) return;
+    saveVille(villeChoisie);
     const meteo = await fetchMeteo(
         villeChoisie.latitude,
         villeChoisie.longitude
     );
-    console.log(meteo)
+    if (!meteo) return;
+
     temperature.textContent = `${meteo.temperature_2m} °C`;
     vent.textContent = `${meteo.wind_speed_10m} Km/h`;
     humidite.textContent = `${meteo.relative_humidity_2m} %`;
     precipitation.textContent = `${meteo.precipitation} mm`;
+    console.log(meteo.weather_code);
+    conseilIconMeteo(meteo.weather_code);
 });
+
+
+
+function conseilIconMeteo(weatherCode) {
+    if (weatherCode === 0) {
+        iconeMeteo.className = "fa-solid fa-sun";
+        descriptionMeteo.textContent = "Ensoleillé";
+
+        conseilMeteo.innerHTML = `
+            <i class="fa-solid fa-seedling"></i>
+            <strong>Le conseil du jour :</strong>
+            Temps ensoleillé. Vérifiez régulièrement l'humidité du sol.
+        `;
+    }
+
+    else if (weatherCode >= 1 && weatherCode <= 3) {
+        iconeMeteo.className = "fa-solid fa-cloud-sun";
+        descriptionMeteo.textContent = "Partiellement nuageux";
+
+        conseilMeteo.innerHTML = `
+            <i class="fa-solid fa-seedling"></i>
+            <strong>Le conseil du jour :</strong>
+            Temps nuageux. Arrosez vos plantes selon leurs besoins.
+        `;
+    }
+
+    else if (weatherCode === 45 || weatherCode === 48) {
+        iconeMeteo.className = "fa-solid fa-smog";
+        descriptionMeteo.textContent = "Brouillard";
+
+        conseilMeteo.innerHTML = `
+            <i class="fa-solid fa-seedling"></i>
+            <strong>Le conseil du jour :</strong>
+            Brouillard. Évitez l'excès d'arrosage.
+        `;
+    }
+
+    else if ((weatherCode >= 51 && weatherCode <= 67) ||
+        (weatherCode >= 80 && weatherCode <= 82)) {
+        iconeMeteo.className = "fa-solid fa-cloud-rain";
+        descriptionMeteo.textContent = "Pluie";
+
+        conseilMeteo.innerHTML = `
+           <i class="fa-solid fa-seedling"></i>
+            <strong>Le conseil du jour :</strong>
+            Pluie. Réduisez l'arrosage de vos plantes.
+        `;
+    }
+
+    else if (weatherCode >= 71 && weatherCode <= 77) {
+        iconeMeteo.className = "fa-solid fa-snowflake";
+        descriptionMeteo.textContent = "Neige";
+
+        conseilMeteo.innerHTML = `
+            <i class="fa-solid fa-seedling"></i>
+            <strong>Le conseil du jour :</strong>
+            Temps neigeux. Protégez vos plantes du froid.
+        `;
+    }
+
+    else if (weatherCode >= 95 && weatherCode <= 99) {
+        iconeMeteo.className = "fa-solid fa-cloud-bolt";
+        descriptionMeteo.textContent = "Orage";
+
+        conseilMeteo.innerHTML = `
+            <i class="fa-solid fa-seedling"></i>
+            <strong>Le conseil du jour :</strong>
+            Orage. Protégez vos plantes des fortes intempéries.
+        `;
+    }
+
+    else {
+        iconeMeteo.className = "fa-solid fa-cloud";
+        descriptionMeteo.textContent = "Nuageux";
+
+        conseilMeteo.innerHTML = `
+            <i class="fa-solid fa-seedling"></i>
+            <strong>Le conseil du jour :</strong>
+            Surveillez régulièrement l'état de vos plantes.
+        `;
+    }
+}
+
+
+async function saveLastVille() {
+    const ville = readVille();
+    if (ville.length !== 0 && ville.name) {
+        inputVille.value = ville.name;
+        const meteo = await fetchMeteo(
+            ville.latitude,
+            ville.longitude
+        );
+        if (meteo) {
+            temperature.textContent = `${meteo.temperature_2m} °C`;
+            vent.textContent = `${meteo.wind_speed_10m} Km/h`;
+            humidite.textContent = `${meteo.relative_humidity_2m} %`;
+            precipitation.textContent = `${meteo.precipitation} mm`;
+            console.log("Weather code :", meteo.weather_code);
+
+        }
+        conseilIconMeteo(meteo.weather_code);
+    }
+}
+
+saveLastVille();
