@@ -5,7 +5,7 @@
     --fond: #f7f8f4;
     --blanc: #ffffff;
     --bordure: #e3e7d9;
-    --gris: #6b7566;
+    --gris: #596453;
     --creme: #fffdf5;
     --rouge: #c0392b;
 }
@@ -16,7 +16,7 @@
 }
 
 body {
-    font-family:"inter";
+    font-family: "inter";
     background: var(--fond);
     color: var(--vert-fonce);
 }
@@ -90,7 +90,7 @@ nav a:first-child {
     color: var(--vert);
 }
 
-#date{
+#date {
     justify-self: end;
     display: flex;
     align-items: center;
@@ -284,7 +284,6 @@ section {
 
 #tem {
     display: block;
-
 }
 
 .temperature strong {
@@ -318,7 +317,8 @@ section {
 .meteoConseil {
     padding: 14px 28px;
     border-top: 1px solid var(--bordure);
-    background: #f8f6e9;
+    border-radius: 0px 0px 20px 20px;
+    background: var(--vert-clair);
     font-size: 14px;
     color: var(--gris);
 }
@@ -331,6 +331,23 @@ section {
 
 .meteoConseil strong {
     color: var(--vert-fonce);
+}
+
+#loader {
+    text-align: center;
+    color: #2e7d32;
+    padding: 10px;
+    font-weight: bold;
+}
+
+#loader i {
+    margin-right: 8px;
+}
+
+.msg-errur {
+    color: red;
+    text-align: center;
+    margin-top: 10px;
 }
 
 select,
@@ -437,14 +454,14 @@ select:focus {
     height: 50px;
 }
 
-.plant-infos .title > span:first-child {
+.plant-infos .title>span:first-child {
     font-size: 18px;
     font-weight: 700;
     color: var(--vert-fonce);
     display: block;
 }
 
-.plant-infos .title > small {
+.plant-infos .title>small {
     font-size: 14px;
     font-style: italic;
     color: var(--gris);
@@ -471,7 +488,8 @@ select:focus {
     white-space: nowrap;
 }
 
-.plant-infos .exposition ,.irrigation{
+.plant-infos .exposition,
+.irrigation {
     color: var(--gris);
 }
 
@@ -559,7 +577,7 @@ select:focus {
 
 .mesg-errur {
     grid-column: 1 / -1;
-    
+
     padding: 55px 20px;
     text-align: center;
     background-color: var(--vert-clair);
@@ -687,7 +705,7 @@ form #btn-fermer {
     border: 1px solid #d0d7d3;
 }
 
-form #btn-fermer{
+form #btn-fermer {
     background-color: #e6ece8;
 }
 
@@ -769,7 +787,7 @@ footer p {
         flex: 1 1 100%;
     }
 
-    .meteoInfos > div:not(.temperature) {
+    .meteoInfos>div:not(.temperature) {
         flex: 1;
         padding-left: 15px;
     }
@@ -887,7 +905,7 @@ footer p {
         padding-bottom: 0;
     }
 
-    .meteoInfos > div:not(.temperature) {
+    .meteoInfos>div:not(.temperature) {
         padding: 12px 0 0;
         border-left: none;
         border-top: 1px solid var(--bordure);
@@ -926,7 +944,7 @@ footer p {
         gap: 8px;
     }
 
-    .plant-infos .title > span:first-child {
+    .plant-infos .title>span:first-child {
         font-size: 16px;
     }
 

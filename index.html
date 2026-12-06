@@ -67,24 +67,31 @@
                     <span>● En direct</span>
                 </div>
                 <div class="selectVille">
-                    <label for="ville">Choisir une ville :</label>
+                    <label for="inputVille">Choisir une ville :</label>
                     <input type="text" id="inputVille" list="listVilles" placeholder="Tapez une ville...">
                     <datalist id="listVilles"></datalist>
                 </div>
             </div>
 
+            <div class="msg-errur"></div>
+            
+            <div id="loader" hidden>
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Chargement des données météo...
+            </div>
+
             <div class="meteoInfos">
                 <div class="temperature">
-                    <i class="fa-regular fa-sun"></i>
+                    <i id="iconeMeteo" class="fa-solid fa-sun"></i>
                     <div id="tem">
-                        <strong>18°C</strong>
-                        <span>Ensoleillé</span>
+                        <strong>0°C</strong>
+                        <span id="descriptionMeteo">Ensoleillé</span>
                     </div>
                 </div>
 
                 <div class="vent">
                     <span><i class="fa-solid fa-wind"></i> Vent</span>
-                    <strong>10.1 km/h</strong>
+                    <strong>0 km/h</strong>
                 </div>
 
                 <div class="precipitations">
@@ -94,15 +101,14 @@
 
                 <div class="Humidite">
                     <span><i class="fa-solid fa-droplet"></i> Humidité</span>
-                    <strong>68 %</strong>
+                    <strong>0 %</strong>
                 </div>
             </div>
-            <div class="msg-errur"></div>
+
             <div class="meteoConseil">
-                <p>
+                <p id="conseilMeteo">
                     <i class="fa-solid fa-seedling"></i>
-                    <strong>Le conseil du jour :</strong> De belles conditions pour vos plantes. Pensez à vérifier
-                    l'humidité du sol.
+                    <strong>Le conseil du jour :</strong>
                 </p>
             </div>
         </section>
