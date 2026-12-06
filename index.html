@@ -67,10 +67,17 @@
                     <span>● En direct</span>
                 </div>
                 <div class="selectVille">
-                    <label for="ville">Choisir une ville :</label>
+                    <label for="inputVille">Choisir une ville :</label>
                     <input type="text" id="inputVille" list="listVilles" placeholder="Tapez une ville...">
                     <datalist id="listVilles"></datalist>
                 </div>
+            </div>
+
+            <div class="msg-errur"></div>
+            
+            <div id="loader" hidden>
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Chargement des données météo...
             </div>
 
             <div class="meteoInfos">
@@ -97,7 +104,7 @@
                     <strong>0 %</strong>
                 </div>
             </div>
-            <div class="msg-errur"></div>
+
             <div class="meteoConseil">
                 <p id="conseilMeteo">
                     <i class="fa-solid fa-seedling"></i>

@@ -5,7 +5,7 @@
     --fond: #f7f8f4;
     --blanc: #ffffff;
     --bordure: #e3e7d9;
-    --gris: #6b7566;
+    --gris: #596453;
     --creme: #fffdf5;
     --rouge: #c0392b;
 }
@@ -331,6 +331,23 @@ section {
 
 .meteoConseil strong {
     color: var(--vert-fonce);
+}
+
+#loader {
+    text-align: center;
+    color: #2e7d32;
+    padding: 10px;
+    font-weight: bold;
+}
+
+#loader i {
+    margin-right: 8px;
+}
+
+.msg-errur {
+    color: red;
+    text-align: center;
+    margin-top: 10px;
 }
 
 select,

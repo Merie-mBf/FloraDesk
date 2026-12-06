@@ -5,46 +5,85 @@ const vent = document.querySelector(".vent strong");
 const humidite = document.querySelector(".Humidite strong");
 const precipitation = document.querySelector(".precipitations strong");
 const conseilMeteo = document.querySelector("#conseilMeteo");
+const meteoInfos = document.querySelector(".meteoInfos");
 const iconeMeteo = document.querySelector("#iconeMeteo");
-
+const loader = document.querySelector("#loader");
+const messageErreur = document.querySelector(".msg-errur");
+const descriptionMeteo = document.querySelector("#descriptionMeteo");
 let villes = [];
 
 inputVille.addEventListener("input", async () => {
     const nomVille = inputVille.value.trim();
-    if (nomVille.length <= 2) {
-        listVilles.innerHTML = "";
+
+    listVilles.innerHTML = "";
+    messageErreur.textContent = "";
+
+    if (nomVille.length < 2) {
+        villes = [];
+        loader.hidden = true;
         return;
     }
-    villes = await fetchVilles(nomVille);
-    listVilles.innerHTML = "";
 
-    villes.forEach(ville => {
-        const option = document.createElement("option");
-        option.value = ville.name;
-        listVilles.appendChild(option);
-    });
+    try {
+        loader.hidden = false;
+        loader.textContent = "Recherche des villes...";
 
+        villes = await fetchVilles(nomVille);
+
+        villes.forEach(ville => {
+            const option = document.createElement("option");
+            option.value = ville.name;
+            listVilles.appendChild(option);
+        });
+
+    } catch (error) {
+        console.error(error);
+
+    } finally {
+        loader.hidden = true;
+    }
 });
 
-
 inputVille.addEventListener("change", async () => {
+
     const villeChoisie = villes.find(
         ville => ville.name === inputVille.value
     );
-    if (!villeChoisie) return;
-    saveVille(villeChoisie);
-    const meteo = await fetchMeteo(
-        villeChoisie.latitude,
-        villeChoisie.longitude
-    );
-    if (!meteo) return;
 
-    temperature.textContent = `${meteo.temperature_2m} °C`;
-    vent.textContent = `${meteo.wind_speed_10m} Km/h`;
-    humidite.textContent = `${meteo.relative_humidity_2m} %`;
-    precipitation.textContent = `${meteo.precipitation} mm`;
-    console.log(meteo.weather_code);
-    conseilIconMeteo(meteo.weather_code);
+     if (!villeChoisie) {
+        messageErreur.textContent = "Ville introuvable. Veuillez choisir une ville valide.";
+        return;
+    }
+
+    messageErreur.textContent = "";
+    
+
+    try {
+        messageErreur.textContent = "";
+        loader.hidden = false;
+        loader.textContent = "Chargement de la météo...";
+
+        const meteo = await fetchMeteo(
+            villeChoisie.latitude,
+            villeChoisie.longitude
+        );
+
+        saveVille(villeChoisie);
+
+        temperature.textContent = `${meteo.temperature_2m} °C`;
+        vent.textContent = `${meteo.wind_speed_10m} Km/h`;
+        humidite.textContent = `${meteo.relative_humidity_2m} %`;
+        precipitation.textContent = `${meteo.precipitation} mm`;
+
+        conseilIconMeteo(meteo.weather_code);
+
+    } catch (error) {
+        messageErreur.textContent =
+            "Impossible de charger la météo. Vérifiez votre connexion.";
+
+    } finally {
+        loader.hidden = true;
+    }
 });
 
 
@@ -138,16 +177,12 @@ async function saveLastVille() {
             ville.latitude,
             ville.longitude
         );
-        if (meteo) {
-            temperature.textContent = `${meteo.temperature_2m} °C`;
-            vent.textContent = `${meteo.wind_speed_10m} Km/h`;
-            humidite.textContent = `${meteo.relative_humidity_2m} %`;
-            precipitation.textContent = `${meteo.precipitation} mm`;
-            console.log("Weather code :", meteo.weather_code);
-
-        }
+        temperature.textContent = `${meteo.temperature_2m} °C`;
+        vent.textContent = `${meteo.wind_speed_10m} Km/h`;
+        humidite.textContent = `${meteo.relative_humidity_2m} %`;
+        precipitation.textContent = `${meteo.precipitation} mm`;
+        console.log("Weather code :", meteo.weather_code);
         conseilIconMeteo(meteo.weather_code);
     }
 }
-
 saveLastVille();
