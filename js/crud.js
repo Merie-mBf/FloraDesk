@@ -70,7 +70,12 @@ Form.addEventListener("submit", function (event) {
     effacerErreurs();
 
     idPlantModifier = null;
-
+    Swal.fire({
+      title: "Succès !",
+      text: "L'opération a été effectuée avec succès.",
+      icon: "success",
+      confirmButtonColor: "#2f6f3a"
+    });
     document.querySelector("#btn-enregistrer").textContent = "Enregistrer";
   }
 });
@@ -83,7 +88,6 @@ function filterPlanteParId(id) {
 }
 
 function supprimerPlante(id) {
-
   Swal.fire({
     title: "Êtes-vous sûr ?",
     text: "Cette plante sera supprimée définitivement !",
