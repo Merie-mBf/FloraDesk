@@ -27,9 +27,7 @@ async function getPlants() {
 //get villes
 async function fetchVilles(nomVille) {
     try {
-        const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(nomVille)}&count=20&language=fr&countryCode=MA`;
-
-        const response = await fetch(url);
+        const url = `https://geocoding-api.open-meteo.com/v1/search?name=${nomVille}&count=20&language=fr&countryCode=MA`; const response = await fetch(url);
 
         if (!response.ok) {
             throw new Error("Impossible de rechercher les villes.");
@@ -46,7 +44,7 @@ async function fetchVilles(nomVille) {
 
 async function fetchMeteo(latitude, longitude) {
     try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,precipitation,weather_code&timezone=auto`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation,weather_code&timezone=auto`;
 
         const response = await fetch(url);
 
